@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KK Trophy & Apparel | Custom Trophies, Plaques & Apparel | Nutley, NJ</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config Override -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0D1B2E',
+                        'charcoal': '#1A1A2E',
+                        'off-white': '#F5F0E8',
+                        'gold': '#C9A84C',
+                        'gold-light': '#E8C96A',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .playfair-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(13, 27, 46, 0.75), rgba(13, 27, 46, 0.75)), url('./assets/photos/kk-nutley-apparel.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .nav-scroll {
+            transition: background-color 0.3s ease;
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.05);
+            border-color: #C9A84C;
+        }
+    </style>
+</head>
+<body class="bg-navy text-white">
+    
+    <!-- Navigation -->
+    <nav class="nav-scroll fixed top-0 w-full z-50 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <img src="./assets/kk-logo.jpg" alt="KK Trophy & Apparel" class="h-10 rounded-full object-cover">
+                </div>
+                
+                <!-- Nav Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#what-we-make" class="text-white hover:text-gold transition">What We Make</a>
+                    <a href="#our-work" class="text-white hover:text-gold transition">Our Work</a>
+                    <a href="#how-it-works" class="text-white hover:text-gold transition">How It Works</a>
+                    <a href="#about" class="text-white hover:text-gold transition">About</a>
+                    <a href="#contact" class="text-white hover:text-gold transition">Contact</a>
+                    <a href="builder.html" class="bg-gold text-navy px-6 py-2 rounded hover:bg-gold-light transition font-semibold">Build Your Award →</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button class="text-white hover:text-gold transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center relative pt-20">
+        <div class="absolute inset-0 bg-gradient-to-b from-navy/50 to-navy/75"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <h1 class="playfair-heading font-black text-7xl md:text-8xl text-gold mb-6 leading-tight">
+                Built to Celebrate Every Win.
+            </h1>
+            <div class="w-24 h-1 bg-gold mx-auto mb-8"></div>
+            <p class="text-xl md:text-2xl text-white mb-12 max-w-2xl mx-auto">
+                Custom Trophies, Plaques & Apparel | Recognition That Lasts
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="builder.html" class="bg-gold text-navy px-8 py-4 rounded font-bold hover:bg-gold-light transition text-lg shadow-lg">
+                    Build Your Award →
+                </a>
+                <a href="#our-work" class="border-2 border-white text-white px-8 py-4 rounded font-semibold hover:bg-white hover:text-navy transition text-lg">
+                    See Our Work
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+                <div class="scroll-indicator">
+                    <svg class="w-6 h-6 text-gold mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- What We Make -->
+    <section id="what-we-make" class="bg-charcoal py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-white text-center mb-16">What We Make</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Trophies -->
+                <div class="border-l-4 border-gold bg-charcoal/50 p-8 hover:bg-charcoal/75 transition">
+                    <div class="text-6xl font-bold text-gold mb-4">🏆</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Trophies & Awards</h3>
+                    <p class="text-gray-400">Recognition that stands the test of time. Every trophy tells a story — we make sure it's told perfectly.</p>
+                </div>
+                
+                <!-- Card 2: Plaques -->
+                <div class="border-l-4 border-gold bg-charcoal/50 p-8 hover:bg-charcoal/75 transition">
+                    <div class="text-6xl font-bold text-gold mb-4">🪧</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Plaques & Medals</h3>
+                    <p class="text-gray-400">Precision crafted for champions. From sports to corporate, we honor every achievement. The right words. The right material. The right moment.</p>
+                </div>
+                
+                <!-- Card 3: Apparel -->
+                <div class="border-l-4 border-gold bg-charcoal/50 p-8 hover:bg-charcoal/75 transition">
+                    <div class="text-6xl font-bold text-gold mb-4">👕</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Custom Apparel</h3>
+                    <p class="text-gray-400">Team jerseys, embroidered gear, branded uniforms. Your vision, our craft.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Our Work -->
+    <section id="our-work" class="bg-off-white py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-navy text-center mb-16">Our Work</h2>
+            
+            <div class="grid md:grid-cols-3 gap-0">
+                <!-- Grid Item 1 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-01.jpg" alt="Trophy showcase" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Grid Item 2 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-02.jpg" alt="Custom plaques" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Grid Item 3 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-nutley-apparel.jpg" alt="Team apparel" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Grid Item 4 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-04.jpg" alt="Award detail" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Grid Item 5 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-05.jpg" alt="Customization" class="w-full h-full object-cover">
+                </div>
+                
+                <!-- Grid Item 6 -->
+                <div class="aspect-square overflow-hidden card-hover border-2 border-transparent cursor-pointer">
+                    <img src="./assets/photos/kk-09.jpg" alt="Final product" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-navy py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-white text-center mb-16">How It Works</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="playfair-heading font-black text-6xl text-gold mb-4">01</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Consult</h3>
+                    <p class="text-gray-400">Tell us your vision. We listen, ask questions, and understand exactly what you need.</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="playfair-heading font-black text-6xl text-gold mb-4">02</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Design</h3>
+                    <p class="text-gray-400">Custom mockups and concepts. We refine until it's perfect — your input every step.</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="playfair-heading font-black text-6xl text-gold mb-4">03</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Deliver</h3>
+                    <p class="text-gray-400">Premium execution. Fast turnaround. Walk in, pick up your masterpiece.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About -->
+    <section id="about" class="bg-off-white py-20 px-4 relative overflow-hidden">
+        <div class="absolute top-10 right-10 text-9xl text-gold opacity-20 pointer-events-none">"</div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-navy text-center mb-12">About Us</h2>
+
+            <p class="playfair-heading font-normal italic text-3xl md:text-4xl text-navy mb-10 leading-relaxed text-center">
+                For years, Ron and Jason have been the people coaches and schools call when it matters. We don't just make trophies — we're part of the win.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-10 mt-10">
+                <div>
+                    <h3 class="text-xl font-semibold text-navy mb-3">More Than Just Trophies</h3>
+                    <p class="text-gray-600 leading-relaxed">From championship trophies and engraved plaques to medals, ribbons, and custom team apparel — KK Trophy covers every recognition need. Whether it's a little league championship, a corporate milestone, or a school honor, we have the right piece for the moment.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-navy mb-3">Craftsmanship You Can Trust</h3>
+                    <p class="text-gray-600 leading-relaxed">We've spent decades building relationships with coaches, athletic directors, schools, and businesses across North Jersey. Our work is precise, our turnaround is fast, and our commitment is to get it right — every single time.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-navy mb-3">Awards That Mean Something</h3>
+                    <p class="text-gray-600 leading-relaxed">A trophy isn't just hardware. It's a memory. A milestone. Proof that someone showed up, worked hard, and earned it. We take that seriously — and it shows in everything we make.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-navy mb-3">What Makes Us Different</h3>
+                    <p class="text-gray-600 leading-relaxed">Unlike generic online shops, we're local, we're hands-on, and we actually care. Walk in and talk to Ron or Jason directly. No middleman, no guesswork — just great work and a team that stands behind it.</p>
+                </div>
+            </div>
+
+            <p class="text-navy font-semibold text-lg text-center mt-12">KK Trophy & Apparel</p>
+            <p class="text-gray-600 text-center">386 Franklin Ave, Nutley, NJ</p>
+        </div>
+    </section>
+    
+    <!-- Contact -->
+    <section id="contact" class="bg-charcoal py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-white text-center mb-16">Let's Connect</h2>
+            
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <!-- Location -->
+                <div>
+                    <h3 class="text-xl font-semibold text-gold mb-3">Location</h3>
+                    <p class="text-gray-300">386 Franklin Ave</p>
+                    <p class="text-gray-300">Nutley, NJ 07110</p>
+                </div>
+                
+                <!-- Phone -->
+                <div>
+                    <h3 class="text-xl font-semibold text-gold mb-3">Phone</h3>
+                    <a href="tel:973-661-3649" class="text-white hover:text-gold-light transition text-lg">
+                        973-661-3649
+                    </a>
+                </div>
+                
+                <!-- Email -->
+                <div>
+                    <h3 class="text-xl font-semibold text-gold mb-3">Email</h3>
+                    <a href="mailto:orders@kktrophy.com" class="text-white hover:text-gold-light transition text-lg">
+                        orders@kktrophy.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section id="quote" class="bg-navy py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="playfair-heading font-black text-5xl md:text-6xl text-gold mb-6">Ready to Celebrate Your Win?</h2>
+            <p class="text-xl text-gray-300 mb-12">
+                Get in touch today. Call, email, or stop by Nutley. Let's create something extraordinary.
+            </p>
+            <a href="mailto:orders@kktrophy.com" class="bg-gold text-navy px-10 py-4 rounded font-semibold hover:bg-gold-light transition text-lg inline-block">
+                Get a Quote Today
+            </a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-navy border-t border-gold/20 py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+                <div>
+                    <p class="text-white font-semibold text-lg mb-2">KK Trophy & Apparel</p>
+                    <p class="text-gray-400">Custom trophies, plaques & apparel since day one.</p>
+                </div>
+                
+                <div class="flex gap-6 mt-6 md:mt-0">
+                    <a href="https://www.instagram.com/kktrophyapparel/" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold-light transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.015-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+                            <path d="M5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/KKTrophyApparel" target="_blank" rel="noopener noreferrer" class="text-gold hover:text-gold-light transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gold/20 pt-8 text-center">
+                <p class="text-gray-400">© 2026 KK Trophy & Apparel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scroll Navigation Effect -->
+    <script>
+        const nav = document.querySelector('nav');
+        let lastScrollY = 0;
+        
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100) {
+                nav.classList.add('bg-navy');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-navy');
+                nav.classList.add('bg-transparent');
+            }
+            
+            lastScrollY = scrollY;
+        }, { passive: true });
+    </script>
+</body>
+</html>

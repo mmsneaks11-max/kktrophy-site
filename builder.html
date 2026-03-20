@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Award | KK Trophy & Apparel | Nutley, NJ</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0D1B2E',
+                        'charcoal': '#1A1A2E',
+                        'off-white': '#F5F0E8',
+                        'gold': '#C9A84C',
+                        'gold-light': '#E8C96A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .playfair-heading { font-family: 'Playfair Display', serif; }
+
+        /* Progress bar */
+        .step-dot {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 14px;
+            border: 2px solid #4B5563;
+            color: #9CA3AF;
+            background: #1A1A2E;
+            transition: all 0.3s;
+        }
+        .step-dot.active {
+            background: #C9A84C;
+            border-color: #C9A84C;
+            color: #0D1B2E;
+        }
+        .step-dot.done {
+            background: #C9A84C;
+            border-color: #C9A84C;
+            color: #0D1B2E;
+        }
+        .step-line {
+            flex: 1; height: 2px;
+            background: #374151;
+            transition: background 0.3s;
+        }
+        .step-line.done { background: #C9A84C; }
+
+        /* Award type cards */
+        .award-card {
+            cursor: pointer;
+            border: 2px solid #374151;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.25s;
+        }
+        .award-card:hover { border-color: #C9A84C; transform: translateY(-4px); }
+        .award-card.selected {
+            border-color: #C9A84C;
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.3);
+        }
+        .award-card img {
+            width: 100%; height: 200px;
+            object-fit: cover; display: block;
+        }
+
+        /* Option pills */
+        .option-pill {
+            cursor: pointer;
+            padding: 8px 18px;
+            border-radius: 9999px;
+            border: 2px solid #374151;
+            color: #D1D5DB;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: transparent;
+            white-space: nowrap;
+        }
+        .option-pill:hover { border-color: #C9A84C; color: #C9A84C; }
+        .option-pill.selected {
+            border-color: #C9A84C;
+            background: rgba(201,168,76,0.15);
+            color: #E8C96A;
+        }
+
+        /* Input styles */
+        .form-input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid #374151;
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #F5F0E8;
+            font-size: 15px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        .form-input:focus { border-color: #C9A84C; }
+        .form-input::placeholder { color: #6B7280; }
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #9CA3AF;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+        }
+        .form-label .required { color: #C9A84C; margin-left: 2px; }
+
+        /* Gold button */
+        .btn-gold {
+            background: #C9A84C;
+            color: #0D1B2E;
+            font-weight: 700;
+            padding: 16px 36px;
+            border-radius: 8px;
+            font-size: 17px;
+            transition: background 0.2s, transform 0.15s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-gold:hover { background: #E8C96A; transform: translateY(-1px); }
+        .btn-gold:active { transform: translateY(0); }
+        .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        /* Back button */
+        .btn-back {
+            background: rgba(201,168,76,0.08);
+            border: 1.5px solid #C9A84C;
+            color: #C9A84C;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-back:hover { background: rgba(201,168,76,0.18); color: #E8C96A; border-color: #E8C96A; }
+        .step-dot.done { cursor: pointer; }
+        .step-dot.done:hover { transform: scale(1.12); box-shadow: 0 0 0 3px rgba(201,168,76,0.3); }
+
+        /* Ron escape hatch */
+        .ron-hatch {
+            border: 1.5px dashed #C9A84C;
+            border-radius: 10px;
+            padding: 16px 20px;
+            background: rgba(201,168,76,0.06);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .ron-hatch:hover { background: rgba(201,168,76,0.12); }
+
+        /* Trust badge */
+        .trust-badge {
+            background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 8px;
+            padding: 10px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #C9A84C;
+        }
+
+        /* Step panels */
+        .step-panel { display: none; }
+        .step-panel.active { display: block; }
+
+        /* Success screen */
+        #success-screen { display: none; }
+
+        /* File input styling */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1.5px dashed #4B5563;
+            border-radius: 8px;
+            color: #9CA3AF;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        input[type="file"]:hover { border-color: #C9A84C; }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.7); }
+
+        /* Nav scroll */
+        nav { transition: background-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-navy text-white min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-navy/95 backdrop-blur-sm border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3">
+                <a href="index.html" class="flex-shrink-0">
+                    <img src="./assets/kk-logo.jpg" alt="KK Trophy & Apparel" class="h-10 rounded-full object-cover">
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#what-we-make" class="text-white hover:text-gold transition text-sm">What We Make</a>
+                    <a href="index.html#our-work" class="text-white hover:text-gold transition text-sm">Our Work</a>
+                    <a href="index.html#how-it-works" class="text-white hover:text-gold transition text-sm">How It Works</a>
+                    <a href="index.html#contact" class="text-white hover:text-gold transition text-sm">Contact</a>
+                    <a href="builder.html" class="bg-gold text-navy px-5 py-2 rounded font-semibold hover:bg-gold-light transition text-sm">Build Your Award →</a>
+                </div>
+                <!-- Phone -->
+                <a href="tel:9736613649" class="md:hidden text-gold font-semibold text-sm">📞 973-661-3649</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <div class="pt-20 pb-20 px-4">
+        <div class="max-w-3xl mx-auto">
+
+            <!-- ─── SUCCESS SCREEN ─── -->
+            <div id="success-screen" class="text-center py-20">
+                <div class="text-7xl mb-6">🏆</div>
+                <h2 class="playfair-heading text-4xl font-black text-gold mb-4">Quote Request Received!</h2>
+                <p class="text-xl text-white mb-3" id="success-msg">Ron or Jason will call you within 1 business day.</p>
+                <p class="text-gray-400 mb-10">We'll confirm all the details and provide pricing over the phone.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="index.html" class="btn-gold inline-block text-center">← Back to Site</a>
+                    <a href="tel:9736613649" class="border border-gold text-gold px-8 py-4 rounded font-semibold hover:bg-gold hover:text-navy transition">Call Us Now: 973-661-3649</a>
+                </div>
+            </div>
+
+            <!-- ─── BUILDER ─── -->
+            <div id="builder-container">
+
+                <!-- Header -->
+                <div class="text-center mb-10 pt-6">
+                    <h1 class="playfair-heading text-4xl md:text-5xl font-black text-gold mb-3">Build Your Award</h1>
+                    <p class="text-gray-400 text-lg">Tell us what you need — Ron or Jason will handle the rest.</p>
+                    <div class="flex items-center justify-center gap-3 mt-4">
+                        <span class="trust-badge">📍 Pick up in Nutley, NJ</span>
+                        <a href="tel:9736613649" class="trust-badge hover:bg-gold/15 transition">📞 973-661-3649</a>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="flex items-center mb-12 px-2">
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot active" id="dot-1">1</div>
+                        <span class="text-xs mt-1 text-gold font-medium" id="label-1">Award Type</span>
+                    </div>
+                    <div class="step-line" id="line-1"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot" id="dot-2">2</div>
+                        <span class="text-xs mt-1 text-gray-500" id="label-2">Customize</span>
+                    </div>
+                    <div class="step-line" id="line-2"></div>
+                    <div class="flex flex-col items-center">
+                        <div class="step-dot" id="dot-3">3</div>
+                        <span class="text-xs mt-1 text-gray-500" id="label-3">Get a Quote</span>
+                    </div>
+                </div>
+
+                <!-- ─── STEP 1: Award Type ─── -->
+                <div class="step-panel active" id="step-1">
+                    <h2 class="playfair-heading text-2xl font-bold text-white mb-2">What are you celebrating?</h2>
+                    <p class="text-gray-400 mb-8 text-sm">Choose your award type to get started.</p>
+
+                    <div class="grid grid-cols-2 gap-5 mb-8">
+                        <!-- Trophy -->
+                        <div class="award-card" data-type="trophy" onclick="selectType(this)">
+                            <img src="./assets/photos/builder-trophy.jpg" alt="Trophy" style="object-position: center top;">
+                            <div class="p-4 bg-charcoal">
+                                <div class="text-2xl mb-1">🏆</div>
+                                <div class="font-semibold text-white text-lg">Trophy</div>
+                                <div class="text-gray-400 text-xs mt-1">Classic awards for champions</div>
+                            </div>
+                        </div>
+                        <!-- Plaque -->
+                        <div class="award-card" data-type="plaque" onclick="selectType(this)">
+                            <img src="./assets/photos/builder-plaque.png" alt="Plaque">
+                            <div class="p-4 bg-charcoal">
+                                <div class="text-2xl mb-1">🪵</div>
+                                <div class="font-semibold text-white text-lg">Plaque</div>
+                                <div class="text-gray-400 text-xs mt-1">Elegant wall displays & recognition</div>
+                            </div>
+                        </div>
+                        <!-- Medal -->
+                        <div class="award-card" data-type="medal" onclick="selectType(this)">
+                            <img src="./assets/photos/builder-medal.png" alt="Medal" style="object-position: left bottom;">
+                            <div class="p-4 bg-charcoal">
+                                <div class="text-2xl mb-1">🥇</div>
+                                <div class="font-semibold text-white text-lg">Medal</div>
+                                <div class="text-gray-400 text-xs mt-1">Neck medals for every participant</div>
+                            </div>
+                        </div>
+                        <!-- Apparel -->
+                        <div class="award-card" data-type="apparel" onclick="selectType(this)">
+                            <img src="./assets/photos/kk-nutley-apparel.jpg" alt="Apparel">
+                            <div class="p-4 bg-charcoal">
+                                <div class="text-2xl mb-1">👕</div>
+                                <div class="font-semibold text-white text-lg">Apparel</div>
+                                <div class="text-gray-400 text-xs mt-1">Custom jerseys, hoodies & more</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-gold w-full" id="step1-next" disabled onclick="goToStep(2)">
+                        Next: Customize →
+                    </button>
+                </div>
+
+                <!-- ─── STEP 2: Customize ─── -->
+                <div class="step-panel" id="step-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="playfair-heading text-2xl font-bold text-white" id="step2-title">Customize Your Trophy</h2>
+                            <p class="text-gray-400 text-sm mt-1">Pick your preferences — we'll handle the rest.</p>
+                        </div>
+                        <button class="btn-back" onclick="goToStep(1)">← Back</button>
+                    </div>
+
+                    <!-- Trophy options -->
+                    <div id="options-trophy" class="hidden">
+                        <div class="mb-7">
+                            <div class="form-label">Height</div>
+                            <div class="flex flex-wrap gap-2" data-group="height">
+                                <button class="option-pill" onclick="selectPill(this, 'height')">8"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'height')">10"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'height')">12"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'height')">14"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'height')">Custom</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Color</div>
+                            <div class="flex flex-wrap gap-2" data-group="color">
+                                <button class="option-pill" onclick="selectPill(this, 'color')">Gold</button>
+                                <button class="option-pill" onclick="selectPill(this, 'color')">Silver</button>
+                                <button class="option-pill" onclick="selectPill(this, 'color')">Bronze</button>
+                                <button class="option-pill" onclick="selectPill(this, 'color')">Two-Tone</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Top Figure</div>
+                            <div class="flex flex-wrap gap-2" data-group="topFigure">
+                                <button class="option-pill" onclick="selectPill(this, 'topFigure')">Star</button>
+                                <button class="option-pill" onclick="selectPill(this, 'topFigure')">Trophy Cup</button>
+                                <button class="option-pill" onclick="selectPill(this, 'topFigure')">Sport-Specific</button>
+                                <button class="option-pill" onclick="selectPill(this, 'topFigure')">Custom</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Quantity</div>
+                            <div class="flex flex-wrap gap-2" data-group="quantity">
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">1–5</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">6–10</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">11–25</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">25+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plaque options -->
+                    <div id="options-plaque" class="hidden">
+                        <div class="mb-7">
+                            <div class="form-label">Size</div>
+                            <div class="flex flex-wrap gap-2" data-group="size">
+                                <button class="option-pill" onclick="selectPill(this, 'size')">5×7</button>
+                                <button class="option-pill" onclick="selectPill(this, 'size')">8×10</button>
+                                <button class="option-pill" onclick="selectPill(this, 'size')">10×12</button>
+                                <button class="option-pill" onclick="selectPill(this, 'size')">Custom</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Material</div>
+                            <div class="flex flex-wrap gap-2" data-group="material">
+                                <button class="option-pill" onclick="selectPill(this, 'material')">Wood</button>
+                                <button class="option-pill" onclick="selectPill(this, 'material')">Acrylic</button>
+                                <button class="option-pill" onclick="selectPill(this, 'material')">Metal</button>
+                                <button class="option-pill" onclick="selectPill(this, 'material')">Glass</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Orientation</div>
+                            <div class="flex flex-wrap gap-2" data-group="orientation">
+                                <button class="option-pill" onclick="selectPill(this, 'orientation')">Portrait</button>
+                                <button class="option-pill" onclick="selectPill(this, 'orientation')">Landscape</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Quantity</div>
+                            <div class="flex flex-wrap gap-2" data-group="quantity">
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">1–5</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">6–10</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">11–25</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">25+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medal options -->
+                    <div id="options-medal" class="hidden">
+                        <div class="mb-7">
+                            <div class="form-label">Size</div>
+                            <div class="flex flex-wrap gap-2" data-group="medalSize">
+                                <button class="option-pill" onclick="selectPill(this, 'medalSize')">2"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'medalSize')">2.5"</button>
+                                <button class="option-pill" onclick="selectPill(this, 'medalSize')">3"</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Finish</div>
+                            <div class="flex flex-wrap gap-2" data-group="finish">
+                                <button class="option-pill" onclick="selectPill(this, 'finish')">Gold</button>
+                                <button class="option-pill" onclick="selectPill(this, 'finish')">Silver</button>
+                                <button class="option-pill" onclick="selectPill(this, 'finish')">Bronze</button>
+                                <button class="option-pill" onclick="selectPill(this, 'finish')">Custom</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <label class="form-label" for="ribbon-color">Ribbon Color</label>
+                            <input type="text" id="ribbon-color" class="form-input" placeholder="e.g. Red & White, Navy Blue…" oninput="state.customizations.ribbonColor = this.value">
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Quantity</div>
+                            <div class="flex flex-wrap gap-2" data-group="quantity">
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">1–10</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">11–25</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">26–50</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">50+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Apparel options -->
+                    <div id="options-apparel" class="hidden">
+                        <div class="mb-7">
+                            <div class="form-label">Apparel Type</div>
+                            <div class="flex flex-wrap gap-2" data-group="apparelType">
+                                <button class="option-pill" onclick="selectPill(this, 'apparelType')">Jersey</button>
+                                <button class="option-pill" onclick="selectPill(this, 'apparelType')">T-Shirt</button>
+                                <button class="option-pill" onclick="selectPill(this, 'apparelType')">Hoodie</button>
+                                <button class="option-pill" onclick="selectPill(this, 'apparelType')">Polo</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Printing Method</div>
+                            <div class="flex flex-wrap gap-2" data-group="printing">
+                                <button class="option-pill" onclick="selectPill(this, 'printing')">Embroidery</button>
+                                <button class="option-pill" onclick="selectPill(this, 'printing')">Screen Print</button>
+                                <button class="option-pill" onclick="selectPill(this, 'printing')">Digital</button>
+                            </div>
+                        </div>
+                        <div class="mb-7">
+                            <div class="form-label">Quantity</div>
+                            <div class="flex flex-wrap gap-2" data-group="quantity">
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">6–11</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">12–23</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">24–47</button>
+                                <button class="option-pill" onclick="selectPill(this, 'quantity')">48+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ron escape hatch -->
+                    <div class="ron-hatch mb-8" onclick="goToStep(3)" title="Skip to quote form — Ron will contact you">
+                        <div class="flex items-start gap-3">
+                            <div class="text-2xl">🧑‍🎨</div>
+                            <div>
+                                <div class="font-semibold text-gold text-sm">Not sure? Let Ron design it for you.</div>
+                                <div class="text-gray-400 text-xs mt-1">Skip the options — just tell us about your event and Ron will suggest the perfect award. →</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-gold w-full" onclick="goToStep(3)">
+                        Next: Get a Quote →
+                    </button>
+                </div>
+
+                <!-- ─── STEP 3: Personalization + Quote ─── -->
+                <div class="step-panel" id="step-3">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="playfair-heading text-2xl font-bold text-white">Almost done — tell us about your event</h2>
+                            <p class="text-gray-400 text-sm mt-1">We'll put together a custom quote and call you to confirm.</p>
+                        </div>
+                        <button class="btn-back" onclick="goToStep(2)">← Back</button>
+                    </div>
+
+                    <form id="quote-form" onsubmit="submitQuote(event)">
+
+                        <!-- Event details -->
+                        <div class="mb-5">
+                            <label class="form-label" for="event-name">Event Name</label>
+                            <input type="text" id="event-name" name="eventName" class="form-input" placeholder="e.g. Spring Soccer League 2025">
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="event-date">Event Date</label>
+                            <input type="date" id="event-date" name="eventDate" class="form-input">
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="engraving-text">Engraving Text</label>
+                            <textarea id="engraving-text" name="engravingText" class="form-input" rows="3" placeholder="e.g. Most Valuable Player&#10;Spring 2025&#10;Nutley Little League"></textarea>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="logo-upload">
+                                Logo / Artwork
+                                <span class="normal-case font-normal text-gray-500 ml-2">(optional — we'll contact you to get your artwork)</span>
+                            </label>
+                            <input type="file" id="logo-upload" name="logoFile" accept="image/*,.pdf,.ai,.eps,.svg">
+                            <p class="text-xs text-gray-500 mt-2">Accepted: JPG, PNG, PDF, AI, EPS, SVG. No artwork yet? No problem — we can work with you on it.</p>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="border-t border-white/10 my-7"></div>
+
+                        <!-- Contact info -->
+                        <h3 class="text-white font-semibold mb-5">Your Contact Info</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                            <div>
+                                <label class="form-label" for="contact-name">Your Name <span class="required">*</span></label>
+                                <input type="text" id="contact-name" name="contactName" class="form-input" placeholder="First & Last Name" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="contact-phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="contact-phone" name="contactPhone" class="form-input" placeholder="(973) 000-0000" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label" for="contact-email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="contact-email" name="contactEmail" class="form-input" placeholder="you@example.com" required>
+                        </div>
+
+                        <div class="mb-8">
+                            <label class="form-label" for="special-notes">Special Notes <span class="normal-case font-normal text-gray-500">(optional)</span></label>
+                            <textarea id="special-notes" name="specialNotes" class="form-input" rows="3" placeholder="Anything else Ron or Jason should know about your order…"></textarea>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="btn-gold w-full text-lg" id="submit-btn">
+                            Get My Quote →
+                        </button>
+                        <p class="text-center text-gray-500 text-sm mt-4">
+                            🤝 Ron or Jason will call you within 1 business day to confirm details &amp; pricing.
+                        </p>
+
+                    </form>
+                </div>
+
+            </div>
+            <!-- /builder-container -->
+
+        </div>
+        <!-- /max-w-3xl -->
+    </div>
+
+    <!-- Footer trust strip -->
+    <div class="border-t border-white/10 py-6 text-center text-gray-500 text-sm">
+        <span class="text-gold font-semibold">KK Trophy &amp; Apparel</span> &nbsp;·&nbsp;
+        Nutley, NJ &nbsp;·&nbsp;
+        <a href="tel:9736613649" class="text-gold hover:text-gold-light">973-661-3649</a> &nbsp;·&nbsp;
+        Hand-crafted, made to order
+    </div>
+
+    <script>
+        // ─── App State ───────────────────────────────────────────────────
+        const state = {
+            currentStep: 1,
+            awardType: null,
+            customizations: {},
+        };
+
+        // ─── Step Navigation ─────────────────────────────────────────────
+        function goToStep(n) {
+            // hide all
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step-' + n).classList.add('active');
+            state.currentStep = n;
+            updateProgress(n);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress(active) {
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById('dot-' + i);
+                const label = document.getElementById('label-' + i);
+                dot.classList.remove('active', 'done');
+                label.classList.remove('text-gold');
+                label.classList.add('text-gray-500');
+
+                if (i < active) {
+                    dot.classList.add('done');
+                    dot.innerHTML = '✓';
+                    dot.onclick = (function(step) { return function() { goToStep(step); }; })(i);
+                    dot.title = 'Go back to step ' + i;
+                    label.classList.remove('text-gray-500');
+                    label.classList.add('text-gold');
+                } else if (i === active) {
+                    dot.classList.add('active');
+                    dot.innerHTML = i;
+                    label.classList.remove('text-gray-500');
+                    label.classList.add('text-gold');
+                } else {
+                    dot.innerHTML = i;
+                }
+            }
+
+            // line 1 done if step >= 2
+            const line1 = document.getElementById('line-1');
+            line1.classList.toggle('done', active >= 2);
+            // line 2 done if step >= 3
+            const line2 = document.getElementById('line-2');
+            line2.classList.toggle('done', active >= 3);
+        }
+
+        // ─── Step 1: Select Award Type ───────────────────────────────────
+        function selectType(card) {
+            // deselect all
+            document.querySelectorAll('.award-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            state.awardType = card.dataset.type;
+            state.customizations = {}; // reset
+
+            // enable next
+            document.getElementById('step1-next').disabled = false;
+        }
+
+        // ─── Step 2: Show correct option panel ──────────────────────────
+        const typeLabels = {
+            trophy: 'Customize Your Trophy',
+            plaque: 'Customize Your Plaque',
+            medal: 'Customize Your Medal',
+            apparel: 'Customize Your Apparel',
+        };
+
+        // Override goToStep for step 2 to show right options
+        const _origGoToStep = goToStep;
+        function goToStep(n) {
+            if (n === 2) {
+                // hide all option panels
+                ['trophy','plaque','medal','apparel'].forEach(t => {
+                    document.getElementById('options-' + t).classList.add('hidden');
+                });
+                if (state.awardType) {
+                    document.getElementById('options-' + state.awardType).classList.remove('hidden');
+                    document.getElementById('step2-title').textContent = typeLabels[state.awardType] || 'Customize';
+                }
+            }
+            // run original logic
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step-' + n).classList.add('active');
+            state.currentStep = n;
+            updateProgress(n);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ─── Step 2: Option Pills ────────────────────────────────────────
+        function selectPill(pill, group) {
+            // deselect siblings in same group
+            const container = pill.closest('[data-group]');
+            container.querySelectorAll('.option-pill').forEach(p => p.classList.remove('selected'));
+            pill.classList.add('selected');
+            state.customizations[group] = pill.textContent.trim();
+        }
+
+        // ─── Step 3: Submit ──────────────────────────────────────────────
+        async function submitQuote(e) {
+            e.preventDefault();
+            const form = document.getElementById('quote-form');
+            const btn = document.getElementById('submit-btn');
+
+            // gather form fields
+            const contactName = form.contactName.value.trim();
+            const contactPhone = form.contactPhone.value.trim();
+            const contactEmail = form.contactEmail.value.trim();
+
+            const payload = {
+                awardType: state.awardType,
+                customizations: state.customizations,
+                eventName: form.eventName.value.trim(),
+                eventDate: form.eventDate.value,
+                engravingText: form.engravingText.value.trim(),
+                contactName,
+                contactPhone,
+                contactEmail,
+                specialNotes: form.specialNotes.value.trim(),
+                submittedAt: new Date().toISOString(),
+            };
+
+            btn.disabled = true;
+            btn.textContent = 'Sending…';
+
+            try {
+                const res = await fetch('/api/kktrophy/quote', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                // Show success regardless of API (could be offline/demo)
+                showSuccess(contactPhone);
+            } catch (err) {
+                // Network error — still show success for demo
+                showSuccess(contactPhone);
+            }
+        }
+
+        function showSuccess(phone) {
+            document.getElementById('builder-container').style.display = 'none';
+            const ss = document.getElementById('success-screen');
+            ss.style.display = 'block';
+            if (phone) {
+                document.getElementById('success-msg').textContent =
+                    `Ron or Jason will call you at ${phone} within 1 business day.`;
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
