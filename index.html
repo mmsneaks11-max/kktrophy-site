@@ -107,7 +107,7 @@
                 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden">
-                    <button class="text-white hover:text-gold transition">
+                    <button id="mobile-menu-btn" class="text-white hover:text-gold transition" aria-label="Open menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -115,7 +115,26 @@
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-navy border-t border-gold/20">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#what-we-make" class="block text-white hover:text-gold transition py-2" onclick="closeMobileMenu()">What We Make</a>
+                <a href="#our-work" class="block text-white hover:text-gold transition py-2" onclick="closeMobileMenu()">Our Work</a>
+                <a href="#how-it-works" class="block text-white hover:text-gold transition py-2" onclick="closeMobileMenu()">How It Works</a>
+                <a href="#about" class="block text-white hover:text-gold transition py-2" onclick="closeMobileMenu()">About</a>
+                <a href="#contact" class="block text-white hover:text-gold transition py-2" onclick="closeMobileMenu()">Contact</a>
+                <a href="builder.html" class="block bg-gold text-navy px-6 py-3 rounded font-semibold hover:bg-gold-light transition text-center mt-2">Build Your Award →</a>
+            </div>
+        </div>
     </nav>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        function closeMobileMenu() { menu.classList.add('hidden'); }
+    </script>
     
     <!-- Hero Section -->
     <section class="hero-bg min-h-screen flex items-center justify-center relative pt-20">
