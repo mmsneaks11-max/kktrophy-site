@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "KK Trophy & Apparel website",
   "scripts": {
-    "start": "npx serve . -p ${PORT:-3000} -s"
+    "start": "npx serve . -p ${PORT:-3000}"
   },
   "dependencies": {
     "serve": "^14.2.4"
