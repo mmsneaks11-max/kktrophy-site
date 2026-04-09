@@ -714,7 +714,7 @@
             btn.textContent = 'Sending…';
 
             try {
-                const res = await fetch('/api/kktrophy/quote', {
+                const res = await fetch('https://theagentdeck.ai/api/kktrophy/quote', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload),
